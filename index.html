@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#dc2626">
+    <title>Floorshare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-100 pb-24">
+
+    <header class="bg-red-600 text-white p-4 sticky top-0 z-50 shadow-md flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <i class=""></i>
+            <h1 class="text-lg font-bold tracking-wide">Floorshare TVs</h1>
+        </div>
+        <button id="reset-top" class="text-xs bg-red-700 hover:bg-red-800 px-3 py-1 rounded-full transition">
+            <i class="fas fa-eraser mr-1"></i> Limpar
+        </button>
+    </header>
+
+    <div class="container mx-auto p-4 max-w-md">
+        
+        <div class="bg-red-50 border-l-4 border-red-500 p-3 rounded-r mb-4 shadow-sm">
+            <p class="text-red-800 text-xs font-bold uppercase tracking-wider mb-1"></p>
+            <h2 class="text-gray-800 font-bold text-sm">QLED | MiniLed - TIME TO GO BIG</h2>
+        </div>
+
+        <div class="space-y-4">
+            
+            <div class="bg-white p-4 rounded-2xl shadow-sm">
+                <h3 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-3 flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Localização
+                </h3>
+                <div class="space-y-3">
+                    <input type="text" id="regiao" placeholder="Região" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="text" id="cidade" placeholder="Cidade" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                        <input type="text" id="estado" placeholder="UF" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl shadow-sm">
+                <h3 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-3 flex items-center">
+                    <i class="fas fa-users mr-2"></i> Equipe
+                </h3>
+                <div class="space-y-3">
+                    <input type="text" id="regional" placeholder="Regional" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <input type="text" id="coordenador" placeholder="Coordenador" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <input type="text" id="supervisor" placeholder="Supervisor" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <input type="text" id="promotor" placeholder="Promotor" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl shadow-sm">
+                <h3 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-3 flex items-center">
+                    <i class="fas fa-store mr-2"></i> Ponto de Venda
+                </h3>
+                <div class="space-y-3">
+                    <input type="text" id="rede" placeholder="Rede" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <input type="text" id="filial" placeholder="Filial" class="w-full bg-gray-50 p-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-gray-400 text-xs">Data</span>
+                        <input type="date" id="data" class="w-full bg-gray-50 pt-6 pb-2 px-3 rounded-xl border-none focus:ring-2 focus:ring-red-500 text-gray-700 text-sm transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl shadow-sm border-2 border-red-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-red-600 font-bold text-lg">Contagem de TVs</h3>
+                    <div class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">
+                        Auto-ordenação ativada
+                    </div>
+                </div>
+                
+                <form id="tv-form" class="space-y-3">
+                    <div id="brands-container" class="space-y-3">
+                        <div class="flex items-center gap-2 brand-row">
+                            <div class="relative w-full">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-tag text-gray-300"></i>
+                                </div>
+                                <input type="text" name="marca[]" placeholder="Marca (ex: TCL)" class="w-full pl-9 pr-3 py-3 bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition">
+                            </div>
+                            <input type="number" name="quantidade[]" placeholder="Qtd" class="w-20 py-3 text-center bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition" inputmode="numeric">
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="add-brand" class="w-full mt-2 py-3 border-2 border-dashed border-gray-300 text-gray-500 rounded-xl hover:bg-gray-50 hover:border-red-400 hover:text-red-500 transition flex items-center justify-center gap-2 font-medium">
+                        <i class="fas fa-plus"></i> Adicionar Outra Marca
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="h-8"></div>
+    </div>
+
+    <div id="result-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-end sm:items-center justify-center backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md sm:rounded-2xl rounded-t-2xl shadow-2xl transform transition-transform duration-300 max-h-[90vh] flex flex-col">
+            
+            <div class="p-4 border-b flex justify-between items-center bg-gray-50 rounded-t-2xl">
+                <h3 class="font-bold text-gray-800">Resultado Gerado</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 bg-gray-200 rounded-full w-8 h-8 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto no-scrollbar">
+                <div class="mb-4">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Resumo Visual</h4>
+                    <div id="visual-summary" class="bg-gray-50 rounded-xl p-3 text-sm space-y-1"></div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Texto para WhatsApp</h4>
+                    <div class="relative">
+                        <pre id="whatsapp-preview" class="whitespace-pre-wrap text-xs bg-green-50 text-green-900 p-4 rounded-xl border border-green-100 font-mono"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t bg-white flex gap-3">
+                 <a id="whatsapp-link" href="#" target="_blank" class="flex-1 bg-green-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:bg-green-600 transition flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> Enviar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-40">
+        <div class="max-w-md mx-auto">
+            <button id="generate-report" class="w-full bg-red-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-red-700 active:scale-95 transition flex items-center justify-center gap-2">
+                <i class="fas fa-paper-plane"></i> Gerar Relatório
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('data').valueAsDate = new Date();
+
+        document.getElementById('add-brand').addEventListener('click', function() {
+            const container = document.getElementById('brands-container');
+            const newRow = document.createElement('div');
+            newRow.className = 'flex items-center gap-2 brand-row animate-fade-in';
+            newRow.innerHTML = `
+                <div class="relative w-full">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-tag text-gray-300"></i>
+                    </div>
+                    <input type="text" name="marca[]" placeholder="Marca" class="w-full pl-9 pr-3 py-3 bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition">
+                </div>
+                <input type="number" name="quantidade[]" placeholder="Qtd" class="w-20 py-3 text-center bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition" inputmode="numeric">
+                <button type="button" class="remove-brand text-red-400 hover:text-red-600 p-2"><i class="fas fa-trash-alt"></i></button>
+            `;
+            container.appendChild(newRow);
+            newRow.querySelector('input').focus();
+        });
+
+        document.getElementById('brands-container').addEventListener('click', function(e) {
+            if (e.target.closest('.remove-brand')) {
+                const row = e.target.closest('.brand-row');
+                row.remove();
+            }
+        });
+
+        function ordenarMarcas(marcas, quantidades) {
+            const itens = marcas.map((marca, index) => ({
+                marca: marca,
+                quantidade: quantidades[index],
+                originalIndex: index
+            }));
+            
+            const ordemPrioritaria = { 'TCL': 1, 'SEMP': 2 };
+            
+            itens.sort((a, b) => {
+                const pA = ordemPrioritaria[a.marca.toUpperCase()] || 3;
+                const pB = ordemPrioritaria[b.marca.toUpperCase()] || 3;
+                if (pA !== pB) return pA - pB;
+                if (pA === 3 && pB === 3) return a.marca.localeCompare(b.marca);
+                return 0;
+            });
+            
+            return { 
+                marcasOrdenadas: itens.map(i => i.marca), 
+                quantidadesOrdenadas: itens.map(i => i.quantidade) 
+            };
+        }
+
+        function calcularPorcentagens(quantidades, total) {
+            if (total === 0) return [];
+            let porcentagens = quantidades.map(q => ({
+                val: (q / total) * 100,
+                int: Math.floor((q / total) * 100)
+            }));
+            
+            let soma = porcentagens.reduce((acc, curr) => acc + curr.int, 0);
+            let diff = 100 - soma;
+            
+            let sortedIndices = porcentagens.map((p, i) => ({ decimal: p.val - p.int, index: i }))
+                .sort((a, b) => b.decimal - a.decimal);
+            
+            for (let i = 0; i < diff; i++) {
+                porcentagens[sortedIndices[i].index].int++;
+            }
+            
+            return porcentagens.map(p => p.int);
+        }
+
+        function formatarData(dataString) {
+            if (!dataString) return new Date().toLocaleDateString('pt-BR');
+            const [ano, mes, dia] = dataString.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        document.getElementById('generate-report').addEventListener('click', function() {
+            const inputsMarcas = document.querySelectorAll('input[name="marca[]"]');
+            const inputsQtd = document.querySelectorAll('input[name="quantidade[]"]');
+            
+            let marcas = [], quantidades = [], total = 0;
+            
+            inputsMarcas.forEach((input, i) => {
+                const m = input.value.trim();
+                const q = parseInt(inputsQtd[i].value) || 0;
+                if (m && q > 0) {
+                    marcas.push(m);
+                    quantidades.push(q);
+                    total += q;
+                }
+            });
+
+            if (total === 0) {
+                alert("Por favor, adicione pelo menos uma marca com quantidade válida.");
+                return;
+            }
+
+            const { marcasOrdenadas, quantidadesOrdenadas } = ordenarMarcas(marcas, quantidades);
+            const porcentagens = calcularPorcentagens(quantidadesOrdenadas, total);
+
+            const dados = {
+                regiao: document.getElementById('regiao').value,
+                cidade: document.getElementById('cidade').value,
+                estado: document.getElementById('estado').value,
+                regional: document.getElementById('regional').value,
+                coord: document.getElementById('coordenador').value,
+                sup: document.getElementById('supervisor').value,
+                promo: document.getElementById('promotor').value,
+                rede: document.getElementById('rede').value,
+                filial: document.getElementById('filial').value,
+                data: formatarData(document.getElementById('data').value)
+            };
+
+            let texto = `*QLED | MiniLed - TIME TO GO BIG*\n\n`;
+            texto += `*Região:* ${dados.regiao}\n`;
+            texto += `*Cidade:* ${dados.cidade}\n`;
+            texto += `*Estado:* ${dados.estado}\n`;
+            texto += `*Regional:* ${dados.regional}\n`;
+            texto += `*Coordenador:* ${dados.coord}\n`;
+            texto += `*Supervisor:* ${dados.sup}\n`;
+            texto += `*Promotor:* ${dados.promo}\n`;
+            texto += `*Rede:* ${dados.rede}\n`;
+            texto += `*Filial:* ${dados.filial}\n`;
+            texto += `*Data:* ${dados.data}\n`;
+            texto += `*Tema:* Floorshare atualizado :\n\n`;
+
+            marcasOrdenadas.forEach((m, i) => {
+                texto += `${m}: ${porcentagens[i]}%\n`;
+            });
+
+            texto += `\n*Total de TVs:* ${total}\n\n`;
+            texto += `*Segue evidências:*`;
+
+            const visualDiv = document.getElementById('visual-summary');
+            visualDiv.innerHTML = '';
+            marcasOrdenadas.forEach((m, i) => {
+                visualDiv.innerHTML += `
+                    <div class="flex justify-between items-center border-b border-gray-200 last:border-0 pb-1 mb-1">
+                        <span class="font-medium text-gray-700">${m}</span>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500">${quantidadesOrdenadas[i]}un</span>
+                            <span class="font-bold text-red-600 ml-2">${porcentagens[i]}%</span>
+                        </div>
+                    </div>
+                `;
+            });
+            visualDiv.innerHTML += `<div class="mt-2 text-right font-bold text-gray-800">Total: ${total} TVs</div>`;
+
+            document.getElementById('whatsapp-preview').textContent = texto;
+            document.getElementById('whatsapp-link').href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+
+            document.getElementById('result-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('result-modal').classList.add('hidden');
+        });
+
+        document.getElementById('reset-top').addEventListener('click', () => {
+            if(confirm('Limpar todos os campos?')) {
+                document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => el.value = '');
+                document.getElementById('data').valueAsDate = new Date();
+                const container = document.getElementById('brands-container');
+                container.innerHTML = `
+                    <div class="flex items-center gap-2 brand-row">
+                        <div class="relative w-full">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-tag text-gray-300"></i>
+                            </div>
+                            <input type="text" name="marca[]" placeholder="Marca (ex: TCL)" class="w-full pl-9 pr-3 py-3 bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition">
+                        </div>
+                        <input type="number" name="quantidade[]" placeholder="Qtd" class="w-20 py-3 text-center bg-gray-50 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition" inputmode="numeric">
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
